@@ -1,0 +1,68 @@
+[project]
+name = "todo-app-frontend"
+version = "0.1.0"
+description = "Todo App Frontend API"
+readme = "README.md"
+authors = [
+    { name = "L1ghtdevelop", email = "niirokalostas1234@gmail.com" }
+]
+requires-python = ">=3.13"
+dependencies = [
+    "pydantic>=2.14.4",
+    "fastapi>=0.166.0",
+    "uvicorn>=0.56.0",
+    "sqlalchemy>=2.1.10",
+    "psycopg[binary]>=3.3.10",
+]
+
+[project.scripts]
+todo-app-frontend = "todo_app_frontend:main"
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "ruff>=0.17.6",
+]
+
+[tool.ruff]
+line-length = 88
+indent-width = 4
+exclude = [
+    ".git",
+    ".venv",
+    "__pycache__",
+    "build",
+    "dist",
+]
+
+[tool.ruff.lint]
+# select = [...]  # See the Default Rules page for the full listing.
+ignore = [
+    "D100",
+    "D101",
+    "D102",
+    "ANN101", # Не требовать тип для 'self' в методах классов
+    "ANN202",
+    "CPY001",
+    "TC003",
+    "ERA001",
+]
+select = ["ALL"]
+# Allow fix for all enabled rules (when `--fix`) is provided.
+fixable = ["ALL"]
+unfixable = []
+
+# Allow unused variables when underscore-prefixed.
+dummy-variable-rgx = "^(_+|(_+[\\p{XID_Continue}]*[\\p{XID_Continue}--_]+?))$"
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+line-ending = "auto"
+
+[build-system]
+requires = ["uv_build>=0.13.12,<0.14.0"]
+build-backend = "uv_build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/todo_app_frontend"]
