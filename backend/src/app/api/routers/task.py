@@ -24,7 +24,7 @@ def create_task(payload: TaskCreateScheme, task_service: Task_Service) -> TaskSc
 def update_task(
     task_id: str,
     payload: TaskUpdateScheme,
-    task_service: Task_Service
+    task_service: Task_Service,
 ) -> TaskScheme:
     """Update task from request."""
     return task_service.update_task(task_id, payload)

@@ -5,7 +5,7 @@ from sqlalchemy.orm import Mapped, mapped_column
 from .base import Base
 
 
-class CategoriesORM(Base):
+class CategorieORM(Base):
     __tablename__ = "categories"
     name: Mapped[str]
     created_at: Mapped[str] = mapped_column(default=lambda: str(datetime.now(UTC)))
